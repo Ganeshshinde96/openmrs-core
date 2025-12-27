@@ -217,6 +217,10 @@ public class OpenmrsUtil {
 	 * @throws IOException
 	 */
 	public static String getFileAsString(File file) throws IOException {
+		//Add null check in getFileAsString to prevent crash
+		if(path==null){
+			return null;
+		}
 		StringBuilder fileData = new StringBuilder(1000);
 		BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8));
 		char[] buf = new char[1024];
